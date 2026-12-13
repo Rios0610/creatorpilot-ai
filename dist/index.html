@@ -15,7 +15,9 @@
 <label for="audience">Target audience</label><input id="audience" maxlength="160" placeholder="e.g. First-time creators, indie founders">
 <div class="pair"><label>Tone<select id="tone"><option>Conversational</option><option>Professional</option><option>Witty</option><option>Bold</option><option>Inspirational</option></select></label>
 <label>Goal<select id="goal"><option>Drive engagement</option><option>Build awareness</option><option>Educate</option><option>Grow followers</option><option>Drive sign-ups</option></select></label></div>
-<button class="primary" id="generate"><i data-lucide="sparkles"></i><span>Generate caption</span></button></form>
+<button class="primary" id="generate"><i data-lucide="sparkles"></i><span>Generate caption</span></button>
+<button type="button" id="batch">Generate all five</button>
+<div id="report" aria-live="polite" hidden></div></form>
 <article><div class="row"><h2><i data-lucide="file-text"></i>Output</h2><button id="clear" title="Clear output" aria-label="Clear output"><i data-lucide="trash-2"></i></button></div>
 <div class="editor"><textarea id="output" aria-label="Editable output"></textarea><div id="empty"><div class="star"><i data-lucide="sparkles"></i></div><b>Your caption will appear here</b><p>Generate from your brief or click here to write.</p></div></div>
 <div class="row tools"><span id="count">0 characters</span><button id="copy"><i data-lucide="copy"></i>Copy</button><button id="save"><i data-lucide="bookmark"></i>Save</button><button id="plan"><i data-lucide="calendar-plus"></i>Plan</button></div></article>

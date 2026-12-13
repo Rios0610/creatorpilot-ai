@@ -109,7 +109,7 @@ function show(page){
 buttons.forEach((button,i)=>button.onclick=()=>show(i))
 const client=new AiConnect()
 function status(state){
- $('#connect span').textContent=state.status==='connected'?'AI connected':state.status==='connecting'?'Connecting…':'Connect AI'
+ $('#connect span').textContent=state.status==='connected'?'Connected · '+state.providerName:state.status==='connecting'?'Connecting…':'Connect AI'
  $('#connect').disabled=state.status==='connecting'||!!controller
 }
 client.subscribe(status);status(client.state)
@@ -129,17 +129,44 @@ $('form').onsubmit=event=>{
  if(controller)return controller.abort()
  if(!topic.value.trim())return topic.focus()
  if(client.state.status!=='connected')return connect()
- if(output.value.trim())modal('Generate a new version?','A successful response replaces the current output. Save it first if needed.','Generate',generate)
+ if(output.value.trim())modal('Generate a new version?','A successful response replaces the current output. Save it first if needed.','Generate',()=>generate())
  else generate()
 }
-async function generate(){
+$('#batch').onclick=()=>{
+ if(!topic.value.trim()){topic.focus();return notify('Enter a topic or try the example first.')}
+ if(client.state.status!=='connected')return connect()
+ modal('Generate all five formats?', 'This sends your brief to your connected account five times, using its quota. Successful responses replace the corresponding studio drafts. Save any edits first.', 'Run five requests',()=>generate(true))
+}
+async function generate(batch=false){
  const state=client.state
  if(state.status!=='connected')return connect()
  controller=new AbortController()
- const previous=output.value
- output.value='';output.readOnly=true;refresh();status(state)
- const controls=[...buttons,...formats,...document.querySelectorAll('form input,form select,form textarea,#example')]
+ const start=mode
+ const report=$('#report')
+ report.replaceChildren()
+ report.hidden=false
+ const jobs=(batch?[0,1,2,3,4]:[mode]).map(index=>{
+ const row=document.createElement('div')
+ report.append(row)
+ const note=value=>row.textContent=modes[index][0]+' · '+value
+ note('Queued')
+ return {index,note}
+ })
+ output.readOnly=true;status(state)
+ const controls=[...buttons,...formats,$('#batch'),...document.querySelectorAll('form input,form select,form textarea,#example')]
  controls.forEach(b=>b.disabled=true)
+ let stopped=false
+ const stop=()=>{stopped=true;controller?.abort()}
+ const submit=$('form').onsubmit
+ $('form').onsubmit=e=>{e.preventDefault();stop()}
+ try{
+ for(const {index,note} of jobs){
+ if(stopped){note('Skipped');continue}
+ controller=new AbortController()
+ const previous=drafts[index]
+ select(index)
+ output.value=''
+ note('Requesting…')
  $('#generate span').textContent='Stop generation'
  output.placeholder='Waiting for '+state.providerName+'…'
  const timeout=setTimeout(()=>controller.abort(),120000)
@@ -151,10 +178,20 @@ async function generate(){
  const result=finalAnswer(messages)?.content
  if(!result?.trim())throw Error('No text returned. Try a shorter brief.')
  output.value=result
- }catch(e){output.value=previous;notify(controller.signal.aborted?'Generation stopped or timed out.':e.message)}
+ note('Received '+Array.from(result).length+' characters')
+ }catch(e){
+ output.value=previous
+ note(stopped?'Stopped':controller.signal.aborted?'Timed out':'Failed · '+(e.message||'No response'))
+ if(client.state.status!=='connected')stopped=true
+ }
  finally{
- clearTimeout(timeout);controller=null;output.readOnly=false;output.placeholder=''
- controls.forEach(b=>b.disabled=false);refresh();select(mode);status(client.state)
+ clearTimeout(timeout);drafts[index]=output.value
+ }
+ }
+ }finally{
+ $('form').onsubmit=submit
+ controller=null;output.readOnly=false;output.placeholder=''
+ controls.forEach(b=>b.disabled=false);select(start);status(client.state)
  }
 }
 

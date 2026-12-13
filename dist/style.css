@@ -67,3 +67,6 @@ dialog p{margin:18px 0}
 @media(max-width:960px){#formats button{flex-direction:column;font-size:13px;height:88px;gap:7px}.grid{grid-template-columns:1fr}.bar{height:auto;flex-wrap:wrap;padding:15px 0}nav{order:3;width:100%;justify-content:center}nav button{padding:10px}}
 @media(max-width:600px){.hero{padding:28px 0}.hero p{max-width:60%;font-size:14px}canvas{left:28%;width:85%}#formats{gap:5px}#formats button{font-size:12px;font-weight:500;padding:4px}form,article{padding:16px}.tools{flex-wrap:wrap}.tools span{width:100%}.tools button{flex:1;padding:9px 5px}strong{font-size:18px}#connect{padding:10px;font-size:13px}nav{gap:2px}nav button{font-size:13px;gap:6px}.pair{gap:7px}select{font-size:13px;padding-left:8px}.grid{margin-top:15px}}
 @media(max-width:420px){#formats{grid-template-columns:repeat(6,1fr)}#formats button{grid-column:span 2}#formats button:nth-child(n+4){grid-column:span 3;flex-direction:row;height:58px}.bar{gap:8px}nav button{padding:8px}#connect{gap:4px;padding:8px}strong{gap:3px}}
+#batch{width:100%;margin-top:10px}
+#report{font-size:14px;color:#ffd1bc;line-height:1.65;margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:600px){#connect{max-width:48%;overflow-wrap:anywhere}}

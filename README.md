@@ -45,3 +45,7 @@ The source in studio.js uses AiConnect for connection state, runConversation wit
 ## Verification
 
 The build, format switching, missing-wallet prompt and dated draft persistence after reload were checked in a browser. Connected generation still requires validation with a real wallet. To verify, generate in each format, check the requested structure, cancel a second request and confirm the previous draft is restored. Disconnect and verify that generation requests a connection again.
+
+### Check all five formats with a connected wallet
+
+Choose **Connect AI** in the same browser profile as the wallet. Approve this site, select **Try an example**, then **Generate all five**. Confirm **Run five requests** only if you want to use five requests from your account. The studio runs them sequentially and reports returned character counts or errors. Switch format tabs to inspect each answer. Counts verify receipt only, so check quality separately. Stop cancels the active request and skips remaining formats. Save drafts before reloading.
