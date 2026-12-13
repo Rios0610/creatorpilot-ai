@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CreatorPilot AI | Content studio</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap bar"><strong><i data-lucide="send"></i>CreatorPilot <small>AI</small></strong>
+<nav><button class="active"><i data-lucide="layout-grid"></i>Studio</button><button><i data-lucide="calendar-days"></i>Calendar</button><button><i data-lucide="bookmark"></i>Saved</button></nav>
+<button id="connect"><i data-lucide="plug"></i><span>Connect AI</span></button></div></header>
+<main class="wrap">
+<section id="studio">
+<div class="hero"><canvas aria-hidden="true"></canvas><h1>Content studio<span>.</span></h1><p>Turn one idea into content for every channel.</p></div>
+<div id="formats"></div>
+<div class="grid">
+<form><h2><i data-lucide="sliders-horizontal"></i>Creative brief</h2>
+<div class="row"><label for="topic">Topic or idea</label><button id="example" type="button"><i data-lucide="lightbulb"></i>Try an example</button></div>
+<textarea id="topic" required maxlength="1200" placeholder="What do you want to share? Include key details, a story or a product…"></textarea>
+<label for="audience">Target audience</label><input id="audience" maxlength="160" placeholder="e.g. First-time creators, indie founders">
+<div class="pair"><label>Tone<select id="tone"><option>Conversational</option><option>Professional</option><option>Witty</option><option>Bold</option><option>Inspirational</option></select></label>
+<label>Goal<select id="goal"><option>Drive engagement</option><option>Build awareness</option><option>Educate</option><option>Grow followers</option><option>Drive sign-ups</option></select></label></div>
+<button class="primary" id="generate"><i data-lucide="sparkles"></i><span>Generate caption</span></button></form>
+<article><div class="row"><h2><i data-lucide="file-text"></i>Output</h2><button id="clear" title="Clear output" aria-label="Clear output"><i data-lucide="trash-2"></i></button></div>
+<div class="editor"><textarea id="output" aria-label="Editable output"></textarea><div id="empty"><div class="star"><i data-lucide="sparkles"></i></div><b>Your caption will appear here</b><p>Generate from your brief or click here to write.</p></div></div>
+<div class="row tools"><span id="count">0 characters</span><button id="copy"><i data-lucide="copy"></i>Copy</button><button id="save"><i data-lucide="bookmark"></i>Save</button><button id="plan"><i data-lucide="calendar-plus"></i>Plan</button></div></article>
+</div></section>
+<section hidden id="library"><h1>Saved</h1><p></p><div id="list"></div></section>
+<footer>Powered by <a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener">TensorPass AI Connect</a></footer>
+</main>
+<dialog><button id="close" aria-label="Close"><i data-lucide="x"></i></button><h2></h2><p></p><input type="date" aria-label="Planned date"><a target="_blank" rel="noopener">Get AI Wallet</a><button class="primary"></button></dialog>
+<div role="status" hidden></div>
+</body></html>
